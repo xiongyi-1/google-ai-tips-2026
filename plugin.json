@@ -1,0 +1,11 @@
+{
+  "name": "google-ai-tips-2026",
+  "displayName": "Google 2026 AI Tips & Prompts",
+  "version": "1.0.0",
+  "description": "70 of Google's most helpful AI tips and prompts of 2026 (@NewsFromGoogle), packaged as a portable Antigravity skill and cloud-ready web cheatsheet.",
+  "suggestedPrompts": [
+    "帮我用 Google 2026 第 1 条提示词润色一份简历",
+    "Google 2026 技巧里有哪些最适合编程和效率提升的功能？",
+    "给我一份用 Gmail 排查自动续费订阅或预算旅行对比的 Prompt"
+  ]
+}
