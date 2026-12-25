@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Google 2026 · 70条AI实用技巧与提示词库</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --success: #059669;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #a78bfa;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 55%, #0f766e 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.26); }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 14px;
+      max-width: 760px;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: 0.95;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Sticky Controls */
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .controls {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 4px 6px;
+    }
+    .toggle-chip {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .toggle-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    @media (min-width: 720px) {
+      .cat-strip { flex-wrap: wrap; overflow-x: visible; }
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .cat-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .cat-count {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* Main Grid */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+    .card.learned {
+      border-left: 4px solid var(--success);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .num-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .prod-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .card-ops {
+      display: flex;
+      gap: 4px;
+    }
+    .mini-icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .mini-icon-btn.fav-on {
+      color: #f59e0b;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .mini-icon-btn.done-on {
+      color: var(--success);
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .card-title-zh {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .card-title-en {
+      margin: -4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+      opacity: 0.92;
+    }
+    .prompt-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .prompt-text {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .prompt-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-sm.primary:hover { opacity: 0.92; color: #fff; }
+    .card-links {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+    }
+
+    /* Modal for Prompt Filler */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 18px; }
+    .modal-sub { margin: 0 0 14px; font-size: 13px; color: var(--text-muted); }
+    .field-group { margin-bottom: 12px; }
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .field-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .preview-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 80;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    footer {
+      text-align: center;
+      padding: 20px 16px 36px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="badge">✨ @NewsFromGoogle · 2026 年度合集</span>
+        <div class="hero-actions">
+          <button class="icon-btn" id="langBtn" title="切换提示词默认语言">🌐 提示词：中/英</button>
+          <button class="icon-btn" id="themeBtn" title="切换深浅色模式">🌓 外观</button>
+          <a class="icon-btn" href="https://x.com/newsfromgoogle/status/2135763894199050439" target="_blank" rel="noopener">↗ 原文</a>
+        </div>
+      </div>
+      <h1>Google 2026 · 70 条 AI 实用技巧与提示词库</h1>
+      <p>覆盖 Gemini、Workspace、Chrome、Search AI Mode、Maps、Photos、Android 与开发者生态。支持跨设备浏览器直达、全文检索、提示词填空定制与学习打卡。</p>
+      <div class="stats-bar">
+        <span class="stat-pill">📚 共 70 条技巧</span>
+        <span class="stat-pill" id="statPrompts">📝 含 Prompt 模板</span>
+        <span class="stat-pill" id="statFav">⭐ 已收藏 0</span>
+        <span class="stat-pill" id="statDone">✅ 已打卡 0 / 70</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="controls">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" inputmode="search" placeholder="搜索关键词、产品名或编号（如：简历、订阅、Gemma、MCP、#31）..." autocomplete="off" />
+          <button class="clear-btn" id="clearSearch" aria-label="清空搜索">✕</button>
+        </div>
+        <button class="toggle-chip" id="onlyPromptBtn">📝 仅看含 Prompt</button>
+        <button class="toggle-chip" id="onlyFavBtn">⭐ 我的收藏</button>
+      </div>
+      <div class="cat-strip" id="catStrip"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="result-meta">
+      <span id="resultCount">正在加载...</span>
+      <span>💡 手机浏览器可点“添加到主屏幕”，随时当 App 使用</span>
+    </div>
+    <div class="grid" id="tipsGrid"></div>
+    <div class="empty" id="emptyState" style="display:none;">
+      <p style="font-size:32px;margin:0 0 8px;">🔎</p>
+      <p style="margin:0 0 12px;">没有找到匹配的技巧，试试换个关键词或重置筛选条件。</p>
+      <button class="btn-sm primary" id="resetBtn">重置全部筛选</button>
+    </div>
+  </main>
+
+  <footer>
+    内容整理自 Google 官方 X 长文《70 of our most helpful tips and prompts of 2026》（2026-12-23）· 收藏与打卡进度保存在本地浏览器中
+  </footer>
+
+  <!-- Prompt Filler Modal -->
+  <div class="modal-backdrop" id="fillerModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">填空定制提示词</h3>
+      <p class="modal-sub">填写下方变量，自动生成可直接发给 Gemini / Search 的成品 Prompt。</p>
+      <div id="modalFields"></div>
+      <div class="preview-box" id="modalPreview"></div>
+      <div class="modal-footer">
+        <button class="btn-sm" id="modalSwitchLang">切换中/英文版</button>
+        <button class="btn-sm" id="modalClose">关闭</button>
+        <button class="btn-sm primary" id="modalCopy">📋 复制成品 Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {"categories": [{"id": "work", "zh": "职场办公", "en": "Work", "icon": "💼", "color": "#4285F4"}, {"id": "productivity", "zh": "日常效率", "en": "Everyday productivity", "icon": "⚡", "color": "#7C3AED"}, {"id": "learning", "zh": "学习与研究", "en": "Learning and research", "icon": "📚", "color": "#0D9488"}, {"id": "coding", "zh": "编程与构建", "en": "Coding and building", "icon": "🛠️", "color": "#059669"}, {"id": "shopping", "zh": "购物与理财", "en": "Shopping and money", "icon": "🛍️", "color": "#EA580C"}, {"id": "home", "zh": "居家与健康", "en": "Home, style, and wellness", "icon": "🏡", "color": "#9333EA"}, {"id": "travel", "zh": "旅行规划", "en": "Travel", "icon": "✈️", "color": "#2563EB"}, {"id": "photos", "zh": "相册与修图", "en": "Photos and image editing", "icon": "🎨", "color": "#DB2777"}, {"id": "safety", "zh": "安全与家庭", "en": "Online safety and family", "icon": "🛡️", "color": "#0891B2"}], "tips": [{"id": 1, "cat": "work", "product": "Gemini App", "title_zh": "用 Gemini 将零散笔记打磨成高含金量简历", "title_en": "Turn rough notes into a polished resume with Gemini.", "desc_zh": "把原始工作成果与目标岗位 JD 发给 Gemini，让它优化强动词、量化业绩并贴合岗位要求，生成高管级、易过 ATS 筛选的简历要点。", "prompt_en": "Act as a professional resume writer. Use my raw, unedited notes about my past work and turn it into four high-impact resume bullets for a [Target Role] role. Start each bullet with a strong action verb. Keep the tone executive, clear, and ATS-friendly.", "prompt_zh": "请你担任专业简历撰写顾问。根据我过去工作的原始笔记，为 [目标岗位] 提炼 4 条高含金量简历要点。每条以强有力的行为动词开头，尽量量化结果，语气干练专业且符合 ATS 简历筛选要求。", "official_prompt": true, "links": [{"label": "Gemini App", "url": "https://gemini.google.com/"}, {"label": "官方教程", "url": "https://blog.google/innovation-and-ai/products/gemini-app/update-resume-with-gemini/"}]}, {"id": 2, "cat": "work", "product": "Google Workspace", "title_zh": "用 Workspace 语音功能免手起草文档和搜邮件", "title_en": "Draft docs and search your inbox hands-free with Workspace voice features.", "desc_zh": "在 Gmail、Google Docs 和 Google Keep 中自然口述，即可随时随地听写草稿、从收件箱提取关键信息或记录灵感。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "官方介绍", "url": "https://blog.google/products-and-platforms/products/workspace/voice-features-gmail-docs-keep/"}]}, {"id": 3, "cat": "work", "product": "Google Meet", "title_zh": "Google Meet 63 种语言实时双向语音翻译", "title_en": "Speak across 63 languages in real time during Google Meet calls.", "desc_zh": "基于 Gemini 4 Live Translate，支持任意 63 种语言组合的实时语音翻译和字幕。参会者可单独开启偏好语言，互不干扰。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Meet", "url": "https://meet.google.com/"}, {"label": "技术博客", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"}]}, {"id": 4, "cat": "work", "product": "Google Sheets", "title_zh": "Google Sheets 单次填充 3,000 个带网页引用的单元格", "title_en": "Fill up to 3,000 spreadsheet cells with clickable web citations in Google Sheets.", "desc_zh": "使用 Fill with Gemini 和 =AI 函数，单次请求即可批量填充、分类或调研最多 3,000 个单元格，并附带可点击的单元格级网页来源引用以便核查。", "prompt_en": "=AI(\"Research the headquarters and founding year for this company\", A2)", "prompt_zh": "=AI(\"查询该公司总部所在地和成立年份\", A2)", "official_prompt": false, "links": [{"label": "Google Sheets", "url": "https://sheets.google.com/"}]}, {"id": 5, "cat": "work", "product": "Google Docs & Drive", "title_zh": "在 Google Docs 和 Drive 中原生协作编辑 Markdown", "title_en": "Coauthor AI prompts and docs in Markdown in Google Docs and Drive.", "desc_zh": "无需格式转换，直接在 Docs 和 Drive 中预览、编辑和多人协作 .md 文件，支持实时评论、版本历史和渲染预览，非常适合团队共创 AI Prompt 与技术文档。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Drive", "url": "https://workspace.google.com/products/drive/"}, {"label": "更新详情", "url": "https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more"}]}, {"id": 6, "cat": "work", "product": "Gemini in Chrome", "title_zh": "把常用 AI 提示词保存为 Chrome 一键 Skills", "title_en": "Turn your best AI prompts into one-click Skills in Chrome.", "desc_zh": "在桌面版 Chrome 中，可将历史常用提示词保存为 Skill（或选用内置库），之后在任意网页输入 / 或点击 + 即可一键复用，如算食谱蛋白质或跨标签对比商品参数。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Skills in Chrome", "url": "https://blog.google/products-and-platforms/products/chrome/skills-in-chrome/"}, {"label": "Gemini in Chrome", "url": "https://gemini.google/overview/gemini-in-chrome/"}]}, {"id": 7, "cat": "work", "product": "Gmail", "title_zh": "用自然语言搜邮箱并总结超长邮件串", "title_en": "Search your inbox in plain language and summarize long threads with Gemini in Gmail.", "desc_zh": "不必再拼凑关键词，直接在 Gmail 搜索框用大白话提问即可获得邮件 AI 概览，个人 Gmail 账号也支持一键生成长邮件串摘要。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "功能公告", "url": "https://workspaceupdates.googleblog.com/2026/09/gmail-searchs-ai-overviews-now-available-globally.html"}]}, {"id": 8, "cat": "work", "product": "Google Meet", "title_zh": "Meet 单页精简纪要（Quick notes）与一键会后跟进", "title_en": "Wrap up calls faster with Quick notes and one-click follow-ups in Google Meet.", "desc_zh": "“Take notes for me”默认输出一页精华决策与下一步（完整逐字稿仍保留在标签页）；散会界面支持通过 Workspace Studio 一键草拟跟进邮件并同步待办到 Google Tasks。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Quick notes 公告", "url": "https://workspaceupdates.googleblog.com/2026/09/quick-notes-in-take-notes-for-me.html"}, {"label": "Workspace Studio", "url": "https://workspace.google.com/studio/"}]}, {"id": 9, "cat": "work", "product": "Google Vids", "title_zh": "Google Vids 集成 Omni 1.2，生成更长高清 AI 视频", "title_en": "Generate longer and more AI video clips with Omni 1.2 in Google Vids.", "desc_zh": "由 Gemini Omni 1.2 Flash 驱动，支持精准剪辑与 1080p 超分。即日起至 2027 年 1 月 31 日，所有 Google 账号每月免费生成额度由 4 条提升至 25 条。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Vids", "url": "https://workspace.google.com/products/vids/"}, {"label": "官方博客", "url": "https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/"}]}, {"id": 10, "cat": "productivity", "product": "Gemini App", "title_zh": "用 Gemini Notebooks 统一管理项目聊天与资料", "title_en": "Keep track of projects, files, and ongoing chats with notebooks in the Gemini app.", "desc_zh": "在侧边栏点击“new notebook”为课程、求职或旅行建专属空间：拖入历史对话、上传 PDF 与笔记并设专属指令，结合联网搜索保持项目上下文一致。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "功能介绍", "url": "https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/"}]}, {"id": 11, "cat": "productivity", "product": "Gemini App", "title_zh": "一键导入其他 AI 助手的聊天记录与偏好", "title_en": "Bring your chat history and preferences with you when you switch to Gemini.", "desc_zh": "进入 Gemini 导入设置，将内置偏好提取提示词复制到旧 AI 助手，再上传导出的 ZIP 聊天记录，即可无缝延续个人习惯与历史背景。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Gemini 导入设置", "url": "https://gemini.google/import-memory/"}, {"label": "迁移教程", "url": "https://blog.google/innovation-and-ai/products/gemini-app/switch-ai-assistants-transfer-history"}]}, {"id": 12, "cat": "productivity", "product": "Gemini Live", "title_zh": "Gemini Live 摄像头/录屏实时求助并后台产出文档", "title_en": "Get help with anything you can see using Gemini Live.", "desc_zh": "对准复杂说明书、报错代码或共享手机屏幕获取分步指导；还可边逛边把对比商品整理进 Google Docs/Sheets，挂断后仍会在后台完成并通知你。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "使用指南", "url": "https://blog.google/products-and-platforms/products/gemini/gemini-live-camera-how-to/"}]}, {"id": 13, "cat": "productivity", "product": "Gemini Live", "title_zh": "语音听取今日简报并免手整理 Gmail 收件箱", "title_en": "Hear a rundown of your day and sort your inbox by voice in Gemini Live.", "desc_zh": "在 Gemini Live 中直接用语音听取 Gmail 和 Calendar 的核心日程摘要，并口头完成搜索、总结、加星、归档或删除邮件。", "prompt_en": "What emails and events do I need to know about today?\n\nAre there any urgent emails from [Sender or Topic] today?", "prompt_zh": "今天有哪些重要邮件和日程需要我了解？\n\n今天有来自 [发件人或主题] 的紧急邮件吗？", "official_prompt": true, "links": [{"label": "官方博客", "url": "https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/"}]}, {"id": 14, "cat": "productivity", "product": "Pixel", "title_zh": "在 Pixel 桌面用一句话定制专属小组件", "title_en": "Create custom widgets right on your Pixel home screen.", "desc_zh": "长按 Pixel 桌面 → Widgets → Create，直接描述想要的个性化小组件（如月度消费追踪、旅行倒计时或 2027 目标打卡），即可自动生成。", "prompt_en": "Create a 2027 goal tracker widget that sends milestone reminders and logs my weekly progress.", "prompt_zh": "帮我创建一个 2027 年度目标追踪小组件，支持里程碑提醒并记录每周进度。", "official_prompt": false, "links": [{"label": "Google Pixel", "url": "https://store.google.com/category/phones"}]}, {"id": 15, "cat": "productivity", "product": "Gemini in Chrome", "title_zh": "用 Chrome Auto Browse 代办多步骤网页杂活", "title_en": "Delegate multi-step web tasks with auto browse in Gemini in Chrome.", "desc_zh": "把预订停车位、修改周期订单或整理度假行程等繁琐网页操作交给 Auto Browse，涉及支付或敏感步骤前会自动征求你的确认。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "功能介绍", "url": "https://blog.google/products-and-platforms/products/chrome/gemini-in-chrome-android-auto-browse"}, {"label": "帮助文档", "url": "https://support.google.com/chrome/answer/16821166"}]}, {"id": 16, "cat": "productivity", "product": "Gemini Agent", "title_zh": "用全新的 Gemini Agent 标签页统筹日常与后台事务", "title_en": "Keep up with your day using the new Gemini agent.", "desc_zh": "打开 Gemini 左侧“Agent”标签，在一条连续对话中处理快问、长期计划与后台代办（同步截止日到日历、起草邮件回复、晨间简报），随时在 Activity 查看进度并一键审批。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Gemini Agent 概览", "url": "https://gemini.google/overview/agent/"}, {"label": "发布博客", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"}]}, {"id": 17, "cat": "productivity", "product": "Pixel / Android", "title_zh": "用 Rambler 自动去除语音输入口癖并润色消息", "title_en": "Clean up voice-typed messages automatically with Rambler on Pixel.", "desc_zh": "在 Pixel 10/11 及 motorola signature 27 上，Rambler 可将自然口述内容自动剔除“嗯、啊”等冗余词，排版为清晰易读、可直接发送的短信或邮件。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Gemini Intelligence 更新", "url": "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices"}]}, {"id": 18, "cat": "productivity", "product": "Google Search", "title_zh": "用 Search Live 边说边看进行实时搜索", "title_en": "Talk through your questions with Search Live.", "desc_zh": "在 Android/iOS 的 Google App 点击搜索栏下方 Live 图标开启实时语音，还可开摄像头展示眼前画面，屏幕上会同步出现分步指引、附近门店和网页链接。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Search Live 全球扩展", "url": "https://blog.google/products-and-platforms/products/search/search-live-global-expansion/"}, {"label": "视觉回答升级", "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"}]}, {"id": 19, "cat": "productivity", "product": "Search AI Mode", "title_zh": "让 Search AI Mode 持续盯盘并推送最新动态提醒", "title_en": "Ask Search to keep you updated on topics you care about.", "desc_zh": "告诉 AI Mode 你关注的目标（稀缺门票开售、周末新活动、商品降价），Search 会持续巡检网站、论坛与零售商，一旦有新消息立刻在 Google App 推送提醒。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "演示帖子", "url": "https://x.com/rmstein/status/2104720139971404016"}]}, {"id": 20, "cat": "learning", "product": "Gemini Canvas", "title_zh": "用 Gemini Canvas 生成复习测验、报价计算器与精修文档", "title_en": "Build study quizzes, pricing calculators, and polished docs in Gemini Canvas.", "desc_zh": "在对话旁打开交互式 Canvas 工作区，把课程 PDF 变成闪卡/选择题，把表格做成交互计算器，或选中段落即时润色语气。", "prompt_en": "Turn my uploaded lecture notes into an interactive multiple-choice quiz with explanations for each answer.", "prompt_zh": "请把我上传的课堂笔记转换成一份交互式选择题测验，并为每道题附上详细解析。", "official_prompt": false, "links": [{"label": "Gemini Canvas", "url": "https://gemini.google/overview/canvas/"}, {"label": "使用技巧", "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks"}]}, {"id": 21, "cat": "learning", "product": "Gemini Notebook", "title_zh": "用 Gemini Notebook 移动端录音随时记课堂与灵感笔记", "title_en": "Take notes on the go with the audio recorder in Gemini Notebook.", "desc_zh": "除了拍照上传手写笔记和资料外，现在可在手机端直接录制讲座和想法；录音会与你的资料库并存，随时对话提问、溯源引用并持续编辑。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Gemini Notebook", "url": "https://notebook.google.com/"}, {"label": "新学习工具", "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/"}]}, {"id": 22, "cat": "learning", "product": "Gemini Notebook", "title_zh": "在 Gemini Notebook 中共创定制幻灯片与解说视频", "title_en": "Co-create custom slide decks and video overviews in Gemini Notebook.", "desc_zh": "让 Gemini Notebook 把上传的资料转为演示文稿或旁白解说视频，并支持在正式渲染前自定义修改大纲与视觉风格。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "官方介绍", "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/"}]}, {"id": 23, "cat": "learning", "product": "Gemini App", "title_zh": "在 Gemini 对话内用交互式 3D 模型与仿真理解复杂概念", "title_en": "Explore complex concepts with interactive 3D models and simulations in Gemini.", "desc_zh": "想直观搞懂月相变化、分子结构或物理规律？直接让 Gemini 在聊天窗口中生成可自由旋转、交互演示的 3D 模型与动画仿真。", "prompt_en": "Visualize how lunar phases work with an interactive 3D simulation that I can rotate and control.", "prompt_zh": "请生成一个可旋转和交互控制的 3D 仿真模型，直观演示月相变化原理。", "official_prompt": false, "links": [{"label": "官方博客", "url": "https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/"}]}, {"id": 24, "cat": "learning", "product": "Google Search", "title_zh": "在 Google Search 里随时生成任意学科练习测验", "title_en": "Quiz yourself on any subject in Search.", "desc_zh": "支持为任意科目乃至 SAT 等标化考试生成带逐题解析的交互式刷题测验。", "prompt_en": "create a quiz with the most commonly tested vocab words to help me prep for the [Exam or Subject, e.g. SAT].", "prompt_zh": "请为我生成一份包含最高频考点的交互式测验，帮我备考 [考试或学科，如 SAT / 雅思]，每题附解析。", "official_prompt": true, "links": [{"label": "学习工具博客", "url": "https://blog.google/products-and-platforms/products/search/back-to-school-study-tools/"}]}, {"id": 25, "cat": "learning", "product": "Circle to Search", "title_zh": "Circle to Search 单张画面同时圈选多个物体一起问", "title_en": "Ask about several things in one image with Circle to Search.", "desc_zh": "在 Android 屏幕上一次圈出多个物体并合并提问，比如识别水族箱里的多种鱼类及其共生关系。", "prompt_en": "what are all these fish, and how do they coexist?", "prompt_zh": "画面里圈出的这些鱼分别是什么品种，它们是如何共生的？", "official_prompt": true, "links": [{"label": "更新介绍", "url": "https://blog.google/products-and-platforms/products/search/circle-to-search-february-2026/"}]}, {"id": 26, "cat": "learning", "product": "Google Translate", "title_zh": "用 Google Translate 进行定制外语听说与发音私教练习", "title_en": "Learn and practice a new language with Google Translate.", "desc_zh": "点击 Translate 中的“practice”设定水平与目标即可开启定制听说练习；Android 端还支持 AI 实时分析发音并给出改进反馈。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Translate", "url": "https://translate.google.com/about/"}, {"label": "20周年功能博客", "url": "https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years"}]}, {"id": 27, "cat": "learning", "product": "Google Antigravity", "title_zh": "用 Google Antigravity 运行编程、测试与多智能体工作流", "title_en": "Run coding, testing, and multi-agent workflows in Google Antigravity.", "desc_zh": "覆盖桌面 App 与 CLI。支持云端 Remote Agents 在虚拟机异步重构并提 PR（手机/浏览器随时看进度）；复杂任务可用 /swarm 协调多智能体在隔离工作区并行开发。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Antigravity", "url": "https://antigravity.google/"}, {"label": "Remote Agents 博客", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"}, {"label": "Antigravity Mobile", "url": "https://antigravity.google/blog/antigravity-mobile/"}]}, {"id": 28, "cat": "coding", "product": "Gemini Canvas", "title_zh": "拍照上传手绘草图，用 Gemini Canvas 秒变可运行 Web 应用", "title_en": "Turn a hand-drawn sketch into a working app with Canvas in Gemini.", "desc_zh": "在纸上画出习惯打卡、记账工具或棋盘游戏草图，拍照上传到 Gemini 并选中 Canvas，就能生成高保真可交互应用并实时改配色与功能。", "prompt_en": "Can you code this app?", "prompt_zh": "你能根据这张手绘草图帮我把这款交互式应用写出来吗？", "official_prompt": true, "links": [{"label": "官方教程", "url": "https://blog.google/innovation-and-ai/products/gemini-app/turn-drawings-into-apps-gemini"}]}, {"id": 29, "cat": "coding", "product": "Google AI Studio", "title_zh": "在 Google AI Studio 零本地环境构建全栈 Web 或原生 Android 应用", "title_en": "Build web or native Android apps in Google AI Studio.", "desc_zh": "内置 Firebase 鉴权与数据库、多人联机与 Workspace 集成；还支持用 Kotlin + Jetpack Compose 构建原生 Android 应用并在浏览器内置模拟器中实时预览，符合条件的新开发者可免费部署到 Google Cloud。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google AI Studio", "url": "https://aistudio.google.com/"}, {"label": "全栈 Vibe Coding", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/"}, {"label": "原生 Android 开发", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-studio-io-2026/"}]}, {"id": 30, "cat": "coding", "product": "Project Genie", "title_zh": "用 Project Genie 从文字或照片生成可实时探索的交互世界", "title_en": "Build and explore interactive worlds from text or photos in Project Genie.", "desc_zh": "输入感官描述或上传照片，配合 Nano Banana 3 微调世界与角色设定，随后以第一或第三人称视角实时漫游探索。", "prompt_en": "An underwater scene with lots of coral, with a goldfish as my character.", "prompt_zh": "一个布满绚丽珊瑚的海底世界，以一条金鱼作为我的操控角色。", "official_prompt": true, "links": [{"label": "Prompt 指南", "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/tips-prompt-writing-project-genie"}, {"label": "Nano Banana 3", "url": "https://deepmind.google/models/nano-banana/nano-banana-3/"}]}, {"id": 31, "cat": "coding", "product": "Gemini API MCP & Skills", "title_zh": "接入 Gemini Docs MCP 与 Agent Skills，大幅提升编程 Agent 准确率", "title_en": "Improve coding agents’ performance with Gemini Docs Model Context Protocol (MCP) and Agent Skills.", "desc_zh": "解决大模型训练知识过时问题：Docs MCP 实时检索最新 SDK 文档，Agent Skills 注入最佳实践。官方评测显示通过率达 96.3%，单次正确答案 token 消耗减少 63%。", "prompt_en": "npx add-mcp \"https://gemini-api-docs-mcp.dev\"\nnpx skills add google-gemini/gemini-skills --skill gemini-api-dev --global", "prompt_zh": "npx add-mcp \"https://gemini-api-docs-mcp.dev\"\nnpx skills add google-gemini/gemini-skills --skill gemini-api-dev --global", "official_prompt": false, "links": [{"label": "接入文档", "url": "https://aistudio.google.com/docs/coding-agents"}, {"label": "评测博客", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/"}]}, {"id": 32, "cat": "coding", "product": "Gemini API", "title_zh": "用 Gemini API 文件切片控制，按需精准读取并节省 Token 费用", "title_en": "Request only the parts of a file you need with Gemini API file slicing controls.", "desc_zh": "直接传入 PDF、Office/OpenDocument 文档、音视频，仅指定读取所需页码、表格区域、媒体时间段或内容层，聚焦上下文且只按实际检查部分计费。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "技术博客", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"}]}, {"id": 33, "cat": "coding", "product": "Gemma 4", "title_zh": "在自有硬件离线运行 Apache 2.0 开源模型 Gemma 4", "title_en": "Run Gemma 4 open models offline on your own hardware.", "desc_zh": "支持离线编程、复杂推理与 Agent 工作流：E2B/E4B 适合手机与树莓派，12B 适合 16GB 显存/统一内存笔记本，量化版 26B MoE 与 31B 可在消费级 GPU 驱动代码助手。可从 Hugging Face/Kaggle/Ollama 获取。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Gemma 4 发布", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"}, {"label": "Gemma 4 12B", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/"}]}, {"id": 34, "cat": "shopping", "product": "Personal Intelligence", "title_zh": "将 Wallet、Drive 与 Photos 接入 Personal Intelligence 获取私人定制建议", "title_en": "Connect Wallet, Drive, and Photos to Personal Intelligence in the Gemini app and Search.", "desc_zh": "授权连接后，Gemini 与 Search AI Mode 可结合你的个人财务记录或分散在 Drive 的报税材料，提供高度贴合个人情况的整理与建议。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "AI Mode", "url": "https://google.com/ai"}, {"label": "Personal Intelligence", "url": "https://blog.google/products-and-platforms/products/search/personal-intelligence-expansion/"}]}, {"id": 35, "cat": "shopping", "product": "Gemini in Chrome", "title_zh": "在 Chrome 侧边栏不切窗口总结长报告与横向对比商品", "title_en": "Summarize reports and compare tabs without switching windows using Gemini in Chrome.", "desc_zh": "点击工具栏 Ask Gemini 图标打开侧边栏，一边浏览一边拆解复杂说明、解释术语，或直接提炼退换货政策中的隐藏费用与截止日期。", "prompt_en": "Summarize the main steps from this page, and clearly list all fees and deadlines tied to the return policy.", "prompt_zh": "帮我提炼当前页面的核心步骤，并清晰列出退换货政策中的所有相关费用与截止日期。", "official_prompt": false, "links": [{"label": "使用技巧", "url": "https://blog.google/innovation-and-ai/products/gemini-app/research-with-gemini-in-chrome"}]}, {"id": 36, "cat": "shopping", "product": "Gmail", "title_zh": "让 Gmail 中的 Gemini 一键揪出遗忘的自动续费订阅", "title_en": "Find subscriptions you forgot about with Gemini in Gmail.", "desc_zh": "在 Gmail 侧边栏调用 Gemini 扫描近半年账单邮件，快速列出所有周期性扣费服务、月费及下次续费日，轻松止损省钱。", "prompt_en": "Find all recurring subscription receipts in my Gmail from the last 6 months. List the service, the monthly cost and the next renewal date.", "prompt_zh": "帮我找出 Gmail 里最近 6 个月所有的自动续费订阅收据，按表格列出服务名称、每月费用和下次续费日期。", "official_prompt": true, "links": [{"label": "预算规划技巧", "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/"}]}, {"id": 37, "cat": "shopping", "product": "Google Lens", "title_zh": "逛二手古着店时用 Google Lens 拍照鉴年代与查行情", "title_en": "Check vintage finds while thrifting with Google Lens.", "desc_zh": "打开 Google App 的 Lens 拍下古着单品，现场追问年代、设计师背景、常规二手价以及穿搭灵感。", "prompt_en": "What decade is this [item, e.g. sweater] from? Can you tell me more about this designer and typical prices?", "prompt_zh": "这件 [单品，如毛衣] 大概是什么年代的？能介绍一下这位设计师以及它的常见市场价吗？", "official_prompt": true, "links": [{"label": "Google Lens", "url": "https://search.google/ways-to-search/lens/"}, {"label": "淘货攻略", "url": "https://blog.google/products-and-platforms/products/search/thrifting-tips/"}]}, {"id": 38, "cat": "shopping", "product": "Gemini App", "title_zh": "在严格预算内让 Gemini 构思不落俗套的个性化礼物", "title_en": "Brainstorm personalized gifts on a strict budget in Gemini.", "desc_zh": "写明收礼人特点、2-3 个爱好以及硬性预算上限，避免泛泛的礼物清单，获取真正有巧思的方案。", "prompt_en": "Give me 5 creative gift ideas under $[Budget, e.g. 100] for [Person 1 & hobbies], and 5 thoughtful gift ideas under $[Budget, e.g. 100] for [Person 2 & hobbies].", "prompt_zh": "请在 [预算上限，如 500 元] 以内，为喜欢 [爱好1] 的 [对象1] 推荐 5 个有创意的礼物；再为喜欢 [爱好2] 的 [对象2] 推荐 5 个贴心礼物。", "official_prompt": true, "links": [{"label": "节日提示词合集", "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"}]}, {"id": 39, "cat": "shopping", "product": "Universal Cart", "title_zh": "用 Universal Cart 跨店统一管愿望单、优惠码与刷卡返现", "title_en": "Keep track of wish lists, promo codes, and card perks across stores with Universal Cart.", "desc_zh": "把不同电商的心仪商品统一收入 Google Universal Cart，追踪降价/补货和商家折扣码，并用 Google Wallet 挑选返现权益最优的支付卡。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Universal Cart 介绍", "url": "https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/"}, {"label": "Google Pay", "url": "https://pay.google.com/about/"}]}, {"id": 40, "cat": "shopping", "product": "Google Shopping", "title_zh": "用 Price Insights 全网比价并开启实时降价通知", "title_en": "Compare prices across stores and track deal alerts with Price Insights.", "desc_zh": "点击商品查看当前价格处于低位、常态还是高位，点击“Track price”即可主动接收降价推送提醒，不再漏看邮件。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Price Insights 说明", "url": "https://support.google.com/faqs/answer/10675605"}, {"label": "省钱技巧", "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-cyber-monday-shopping-tips-2026"}]}, {"id": 41, "cat": "shopping", "product": "Gemini for Home", "title_zh": "开启 Gemini for Home 连续对话，不必每次喊“Hey Google”", "title_en": "Keep chatting hands-free with Continued Conversation in Gemini for Home.", "desc_zh": "在 Google Home 中开启 Continued Conversation 后，设备会记住上下文并过滤背景闲聊，全家人都能自然追问。", "prompt_en": "Hey Google, what’s the news today?\n(Follow-up): Tell me more about the second story.", "prompt_zh": "Hey Google，今天有什么新闻？\n（直接追问）：详细说说第二条新闻。", "official_prompt": true, "links": [{"label": "开启指南", "url": "https://blog.google/products-and-platforms/devices/how-to-use-gemini-continued-conversation/"}, {"label": "Gemini for Home", "url": "https://blog.google/products-and-platforms/devices/google-nest/gemini-for-home-launch/"}]}, {"id": 42, "cat": "home", "product": "Search AI Mode", "title_zh": "上传一张房间照片，用 AI Mode 定制家具配色与软装改造", "title_en": "Refresh a room’s decor from a single photo in AI Mode.", "desc_zh": "拍下房间上传到 Search AI Mode，附上尺寸限制即可获取契合空间风格的沙发、漆色与布局建议。", "prompt_en": "Based on my [room, e.g. living room], what kind of [furniture, e.g. couch] would you recommend? The wall is [dimension, e.g. 84 inches] wide.", "prompt_zh": "根据我上传的 [客厅/卧室] 照片，你会推荐什么款式和配色的 [沙发/家具]？这面墙的宽度是 [尺寸，如 2.2 米]。", "official_prompt": true, "links": [{"label": "软装灵感博客", "url": "https://blog.google/products-and-platforms/products/search/home-decor-tips/"}]}, {"id": 43, "cat": "home", "product": "Gemini App", "title_zh": "让 Gemini 当你的私人穿搭顾问，下单前预览整套上身效果", "title_en": "Preview complete outfits with Gemini as your personal stylist.", "desc_zh": "同时上传本人照片与心仪服饰截图，一键预览整套穿搭效果，还能继续要求微调单品颜色或风格。", "prompt_en": "Show me wearing these clothing items together as a complete outfit. Then show a second version with the top in [color].", "prompt_zh": "请把这些单品搭配在我身上预览整套穿搭效果，再帮我生成一版把上衣换成 [颜色] 的版本。", "official_prompt": false, "links": [{"label": "穿搭技巧博客", "url": "https://blog.google/products-and-platforms/products/gemini/stylist-outfit-tips-gemini/"}]}, {"id": 44, "cat": "home", "product": "Google Photos", "title_zh": "在 Google Photos 自动建立电子衣橱并虚拟试穿", "title_en": "Build a digital wardrobe and try on outfits virtually in Google Photos.", "desc_zh": "Google Photos 可自动从历史照片中分类归档你的上衣、下装与配饰，自由拼贴穿搭灵感板并点击“Try it on”虚拟试穿。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Photos", "url": "https://photos.google.com/"}, {"label": "电子衣橱功能", "url": "https://blog.google/products-and-platforms/products/photos/google-photos-wardrobe-feature"}]}, {"id": 45, "cat": "home", "product": "Gemini App", "title_zh": "做饭缺料紧急替代，或把冰箱剩菜 30 分钟变美味晚餐", "title_en": "Make emergency kitchen swaps and remix leftovers in real time.", "desc_zh": "炒菜中途发现缺鸡蛋、高汤或酪乳？直接问 Gemini 应急替代方案，或报出冰箱余料秒出快手菜谱。", "prompt_en": "I have leftover [ingredient 1], [ingredient 2], and [ingredient 3] in the fridge. Give me 3 easy, crowd-pleasing recipes I can make with that combination in under 30 minutes.", "prompt_zh": "我冰箱里剩下 [食材1]、[食材2] 和 [食材3]。请给我 3 道做法简单、大家都爱吃、且 30 分钟内能搞定的快手菜谱。", "official_prompt": true, "links": [{"label": "厨房提示词", "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"}]}, {"id": 46, "cat": "home", "product": "Google Health Coach", "title_zh": "用 Google Health Coach 获取动态适配的健身、睡眠与健康指导", "title_en": "Get personalized fitness, sleep, and wellness guidance with Google Health Coach.", "desc_zh": "根据你的目标、作息、器材与伤病动态调整周计划，支持 Pixel Watch、Fitbit 及第三方穿戴设备，随时点击“Ask Coach”答疑。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Google Health Coach", "url": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/"}]}, {"id": 47, "cat": "home", "product": "YouTube", "title_zh": "用 Ask YouTube 和 Ask Music 按心情定制首页与每周播客精选", "title_en": "Curate your YouTube feed by mood and find picks with Ask YouTube and Ask Music.", "desc_zh": "按当下心情重塑 YouTube 首页推荐流、通过 Ask Music 发现新歌，并用 Podcast Lineup 自动生成每周播客摘要。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "YouTube", "url": "https://www.youtube.com/"}, {"label": "Made on YouTube 2026", "url": "https://blog.google/products-and-platforms/products/youtube/made-on-youtube-updates-2026/"}]}, {"id": 48, "cat": "travel", "product": "Search AI Mode Canvas", "title_zh": "把旅行想法一股脑倒给 AI Mode Canvas，生成可迭代完整行程", "title_en": "Build a custom trip itinerary from a brain dump with Canvas in AI Mode.", "desc_zh": "在 AI Mode 点 + 打开 Canvas，说明同行人数、预算、节奏和宠物友好等偏好，右侧面板即刻产出含机酒与每日路线的方案并支持多轮微调。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "旅行规划指南", "url": "https://blog.google/products-and-platforms/products/search/tips-prompts-ai-mode-canvas-travel-planning"}]}, {"id": 49, "cat": "travel", "product": "Intelligent Eyewear", "title_zh": "戴上 Google 智能眼镜，在耳边听 70+ 语言实时同传与导航", "title_en": "Get translations and directions in your ear with Intelligent Eyewear.", "desc_zh": "长按镜腿触控板说“start live translation”即可听见 70 余种语言的实时译音；也能语音设目的地，听 Google Maps 步行/骑行/驾车语音指引。", "prompt_en": "start live translation", "prompt_zh": "开启实时翻译（start live translation）", "official_prompt": true, "links": [{"label": "智能眼镜发布", "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/"}]}, {"id": 50, "cat": "travel", "product": "Google Flights", "title_zh": "日期/目的地灵活？用 Google Flights 的 Flight Deals 挖特价机票", "title_en": "Find airfare bargains with Flight Deals in Google Flights.", "desc_zh": "打开左上角 Flight Deals，用一句话描述理想假期，系统实时检索数百家航司与订票网站，帮你发现意想不到的高性价比直飞特价。", "prompt_en": "week-long trip this [season, e.g. winter] to a city with great food, nonstop only.", "prompt_zh": "今年 [季节，如冬季] 为期一周的旅行，目的地美食丰富，只要直飞航班。", "official_prompt": true, "links": [{"label": "Flight Deals 入口", "url": "https://www.google.com/travel/flights/deals"}, {"label": "功能介绍", "url": "https://blog.google/products-and-platforms/products/search/google-flights-ai-flight-deals/"}]}, {"id": 51, "cat": "travel", "product": "Google Maps", "title_zh": "用 Ask Maps 对话查询 3 亿地点的实时复杂问题与行前须知", "title_en": "Get answers to real-world questions with Ask Maps.", "desc_zh": "基于 Gemini 与 3 亿地点最新信息，直接口语询问带条件限制的出行问题，并附带“Know Before You Go”行前贴士、天气与停车信息。", "prompt_en": "Is there a [place with condition, e.g. public tennis court with lights on] that I can visit tonight?", "prompt_zh": "今晚附近有没有 [带条件的场所，如带夜间照明的公共网球场] 可以去？", "official_prompt": true, "links": [{"label": "Ask Maps 介绍", "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/"}, {"label": "假日出行功能", "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/"}]}, {"id": 52, "cat": "travel", "product": "Google Maps", "title_zh": "秒搜 Google Maps 收藏夹并直接查看餐厅实时空位", "title_en": "Search what you’ve saved to your Google Maps Lists in seconds.", "desc_zh": "不用再翻几百个收藏图钉，直接让 Ask Maps 检索你的收藏列表并核对当下空位，挑完直接出发。", "prompt_en": "Which spots saved in my lists have availability for [number, e.g. five] people in the next 30 minutes?", "prompt_zh": "我收藏夹里有哪些店在接下来 30 分钟内有 [人数，如 5 人] 的空位？", "official_prompt": true, "links": [{"label": "功能详情", "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/"}]}, {"id": 53, "cat": "travel", "product": "Google Maps", "title_zh": "驾车、步行或骑行导航途中免手呼叫 Gemini 查沿途好去处", "title_en": "Get hands-free answers on a drive, walk, or bike ride with Gemini in Google Maps navigation.", "desc_zh": "无需停车打字，导航过程中直接开口寻找沿途停靠点、周边高分餐厅或分享预计到达时间。", "prompt_en": "OK Google, what neighborhood am I in?\n\nWhat are top-rated restaurants nearby?", "prompt_zh": "OK Google，我现在在哪个街区？\n\n附近评分最高的餐厅有哪些？", "official_prompt": true, "links": [{"label": "驾车导航", "url": "https://blog.google/products-and-platforms/products/maps/gemini-navigation-features-landmark-lens/"}, {"label": "步行/骑行导航", "url": "https://blog.google/products-and-platforms/products/maps/gemini-navigation-biking-walking/"}]}, {"id": 54, "cat": "travel", "product": "Gemini App", "title_zh": "设定每日/总预算，让 Gemini 并排对比不同旅行风格方案", "title_en": "Compare trip styles and keep travel on budget in Gemini.", "desc_zh": "给出明确花费上限，让 Gemini 一次性生成多个不同风格（如露营、独旅疗愈、穷游背包）的并排对比行程，快速权衡取舍。", "prompt_en": "Create a [N]-day [trip style, e.g. camping and national park] itinerary in [Destination] for around $[Daily Budget] a day — and give me variations for a solo wellness retreat and for budget backpacking.", "prompt_zh": "请为我规划一份 [目的地] 的 [天数] 天 [旅行主题] 行程，预算控制在每天约 [日预算]；并同时提供“独自疗愈度假”和“省钱背包客”两套对比变体方案。", "official_prompt": true, "links": [{"label": "旅行提示词", "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"}]}, {"id": 55, "cat": "travel", "product": "Search AI Mode", "title_zh": "在 Search AI Mode 中一句话开启机票价格监控", "title_en": "Track flight prices in AI Mode.", "desc_zh": "说明出发地、目的地和日期后直接让 AI Mode 帮你盯价格，一旦票价波动就会发邮件通知你。", "prompt_en": "track these flight prices for me.", "prompt_zh": "帮我监控这些航班的机票价格，有变动请通知我。", "official_prompt": true, "links": [{"label": "AI Mode 订票博客", "url": "https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/"}]}, {"id": 56, "cat": "photos", "product": "Google Photos", "title_zh": "用 Video Remix 数秒将日常视频重塑为电影光影或油画风", "title_en": "Restyle everyday clips in seconds with Video Remix in Google Photos.", "desc_zh": "在 Google Photos 的 Create 标签体验基于 Gemini Omni 的 Video Remix，几下点击即可实现电影级重打光、替换背景或转成水彩/素描/油画风格。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Create 编辑工具", "url": "https://blog.google/products-and-platforms/products/photos/google-photos-create-tab-editing-tools/"}, {"label": "Video Remix", "url": "https://blog.google/products-and-platforms/products/photos/video-remix"}, {"label": "Gemini Omni", "url": "https://deepmind.google/models/gemini-omni/"}]}, {"id": 57, "cat": "photos", "product": "Google Photos", "title_zh": "用 Google Photos Video Maker 一键生成音乐卡点集锦视频", "title_en": "Turn clips into beat-matched videos with Google Photos.", "desc_zh": "在 Create 标签点击“video maker”，描述你想要的集锦氛围、选定素材和模板，智能卡点会自动把转场精准踩在配乐节拍上。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Video Maker 介绍", "url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/"}]}, {"id": 58, "cat": "photos", "product": "Google Photos", "title_zh": "动动嘴就能修图：用 Ask Photos 进行多步骤对话式精修", "title_en": "Edit photos just by asking.", "desc_zh": "无论是笼统地说“修好看点”，还是要求去除玻璃反光并把闭着的眼睛睁开，Ask Photos 都能按描述完成多步精细修图。", "prompt_en": "remove the reflections and open my eyes.", "prompt_zh": "去掉画面里的反光，并帮我把闭着的眼睛睁开。", "official_prompt": true, "links": [{"label": "Ask Photos 修图技巧", "url": "https://blog.google/products-and-platforms/products/photos/ask-button-ask-photos-tips/"}]}, {"id": 59, "cat": "photos", "product": "Google Photos", "title_zh": "用 Google Photos 2026 Recap 生成带趣味主题的年度回忆", "title_en": "Look back on your year with Google Photos Recap.", "desc_zh": "开启 Gemini 功能后，年度回顾会自动编排精选故事、趣味主题与个性文案，并支持自由替换/隐藏照片和更换配乐后再分享。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "2026 Recap 介绍", "url": "https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/"}]}, {"id": 60, "cat": "photos", "product": "Nano Banana", "title_zh": "用 Nano Banana 结合个人偏好与相册，免手动上传生成专属图像", "title_en": "Create images that reflect your own life with Nano Banana in the Gemini app.", "desc_zh": "开启 Personal Intelligence 并连接 Google 应用后，一句简短提示词即可自动结合你的生活偏好与相册元素生成高度个性化的插画或图片。", "prompt_en": "Create a picture of my desert island essentials.", "prompt_zh": "根据我的生活偏好与相册，画一张“我的荒岛求生必备好物”主题插图。", "official_prompt": true, "links": [{"label": "功能介绍", "url": "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana/"}]}, {"id": 61, "cat": "photos", "product": "Nano Banana 3", "title_zh": "用 Nano Banana 3 精准局部改图、指定 Hex 色值改色与做透明贴纸", "title_en": "Change one part of an image with Nano Banana 3.", "desc_zh": "精准锁定画面里的单个对象（外套、招牌或商品）进行修改而保持其余画面纹丝不动；还支持按精确十六进制色值换色及直接生成透明背景贴纸。", "prompt_en": "Recolor only the [object, e.g. jacket] to #[HEX, e.g. 2563EB] while keeping everything else unchanged.", "prompt_zh": "仅将画面中的 [物体，如外套] 改色为 #[十六进制色值，如 2563EB]，保持其他所有细节完全不变。", "official_prompt": false, "links": [{"label": "Nano Banana 3 发布", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"}]}, {"id": 62, "cat": "safety", "product": "Google Family Link", "title_zh": "用 Ask Family Link 一句话远程调整孩子设备的家长控制", "title_en": "Change parental controls just by asking with Ask Family Link.", "desc_zh": "直接在 Family Link 对话中查看孩子数字习惯并即时生效设置，如晚饭锁机、调整休息时间或临时奖励屏幕时长。", "prompt_en": "Lock [Child's Name]’s phone for dinner.\nAdjust downtime to 8 p.m.\nGrant 30 minutes of bonus screen time.", "prompt_zh": "吃晚饭了，先锁定 [孩子名字] 的手机。\n把停机休息时间调整到晚上 8 点。\n额外奖励 30 分钟屏幕使用时间。", "official_prompt": true, "links": [{"label": "Google Family Link", "url": "https://families.google/familylink/"}, {"label": "功能介绍", "url": "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/"}]}, {"id": 63, "cat": "safety", "product": "SynthID Detector", "title_zh": "用 SynthID Detector 快速鉴别图片、视频与音频的 AI 水印", "title_en": "Spot AI-generated or altered media with SynthID Detector.", "desc_zh": "上传可疑图像、视频或音频片段，一键检测是否包含来自 Google 或合作 AI 工具嵌入的 SynthID 数字水印。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "SynthID Detector", "url": "https://synthid.com/"}, {"label": "技术博客", "url": "https://blog.google/technology/ai/google-synthid-ai-content-detector/"}]}, {"id": 64, "cat": "safety", "product": "My Ad Center", "title_zh": "查看广告背后的认证主体、是否使用 AI 生成并自定义广告偏好", "title_en": "Customize the ads you see — and learn who’s behind them.", "desc_zh": "点击 Search、YouTube 或 Discover 广告上的三点菜单，可查广告主身份与“How this ad was made”（含生成式 AI 披露），并可在 My Ad Center 限制敏感类别。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "My Ad Center", "url": "https://myadcenter.google.com/"}, {"label": "AI 广告透明度", "url": "https://blog.google/products/ads-commerce/google-ads-ai-transparency-labels/"}]}, {"id": 65, "cat": "safety", "product": "Google Account", "title_zh": "两分钟完成账号安全体检、清理第三方授权并切换通行密钥（Passkeys）", "title_en": "Audit third-party Google Account access and switch to passkeys.", "desc_zh": "运行 Google Security Checkup 检查登录设备、撤销闲置第三方应用权限，并启用 Passkeys 彻底防钓鱼网站窃取密码。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "立即安全体检", "url": "https://myaccount.google.com/security-checkup"}, {"label": "Passkeys 设置指南", "url": "https://blog.google/innovation-and-ai/technology/safety-security/how-to-set-up-passkey/"}]}, {"id": 66, "cat": "safety", "product": "Google Safety", "title_zh": "识别新型诈骗广告并一键举报可疑内容", "title_en": "Spot modern ad scams and report anything suspicious.", "desc_zh": "警惕“好得不真实”的优惠、仔细核对域名网址，发现疑似仿冒或欺诈广告时立即通过三点菜单举报。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "防骗指南", "url": "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/"}]}, {"id": 67, "cat": "safety", "product": "Pixel 11", "title_zh": "Pixel 11 让 Gemini 自然对话式代接陌生来电", "title_en": "Let Gemini screen unknown callers conversationally on Pixel 11.", "desc_zh": "接到陌生号码时点击筛选，Gemini 会与对方自然往返询问来意并在屏幕实时显示文字转写，你随时决定接听还是挂断。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "Android 安全更新", "url": "https://blog.google/security/new-android-security-features-dec-2026/"}]}, {"id": 68, "cat": "safety", "product": "Circle to Search / Lens", "title_zh": "用 Circle to Search 或 Lens 圈选可疑短信，秒辨是否为诈骗", "title_en": "Check whether a text message is a scam with Circle to Search or Lens.", "desc_zh": "Android 长按导航栏圈选可疑短信（或 iOS/Android 截图用 Lens 识别），点击链接前先看 AI 风险研判与防骗建议。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "防诈骗说明", "url": "https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/"}]}, {"id": 69, "cat": "safety", "product": "Android 17", "title_zh": "在 Android 17 系统设置中直接配置屏幕时长与夜间锁机", "title_en": "Set screen time limits and downtime right in Android Settings.", "desc_zh": "Android 17 原生内置带 PIN 保护的家长控制，支持设每日屏幕限额、定时夜间停机、按年龄分级过滤 Play 下载及限制单个 App。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "家长控制更新", "url": "https://blog.google/products-and-platforms/platforms/android/new-expanded-android-parental-controls/"}]}, {"id": 70, "cat": "safety", "product": "Google Account", "title_zh": "提前设置信任的账号恢复联系人（Recovery Contacts）防锁号", "title_en": "Choose someone you trust to help you get back into your Google Account.", "desc_zh": "最多可添加 10 位亲友作为恢复联系人；手机丢失或账号被锁时由他们协助核验你的身份，且他们永远无法查看你的账号与隐私数据。", "prompt_en": "", "prompt_zh": "", "official_prompt": false, "links": [{"label": "设置恢复联系人", "url": "https://myaccount.google.com/signinoptions/recoverycontacts"}, {"label": "安全博客", "url": "https://blog.google/innovation-and-ai/technology/safety-security/world-password-day-2026/"}]}]};
+    const CAT_MAP = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
+
+    const state = {
+      query: "",
+      cat: "all",
+      onlyPrompt: false,
+      onlyFav: false,
+      promptLang: localStorage.getItem("g2026_lang") || "zh",
+      favs: new Set(JSON.parse(localStorage.getItem("g2026_favs") || "[]")),
+      done: new Set(JSON.parse(localStorage.getItem("g2026_done") || "[]")),
+      theme: localStorage.getItem("g2026_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    };
+
+    const els = {
+      catStrip: document.getElementById("catStrip"),
+      tipsGrid: document.getElementById("tipsGrid"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearch: document.getElementById("clearSearch"),
+      onlyPromptBtn: document.getElementById("onlyPromptBtn"),
+      onlyFavBtn: document.getElementById("onlyFavBtn"),
+      resultCount: document.getElementById("resultCount"),
+      emptyState: document.getElementById("emptyState"),
+      resetBtn: document.getElementById("resetBtn"),
+      statPrompts: document.getElementById("statPrompts"),
+      statFav: document.getElementById("statFav"),
+      statDone: document.getElementById("statDone"),
+      themeBtn: document.getElementById("themeBtn"),
+      langBtn: document.getElementById("langBtn"),
+      toast: document.getElementById("toast"),
+      fillerModal: document.getElementById("fillerModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalFields: document.getElementById("modalFields"),
+      modalPreview: document.getElementById("modalPreview"),
+      modalSwitchLang: document.getElementById("modalSwitchLang"),
+      modalClose: document.getElementById("modalClose"),
+      modalCopy: document.getElementById("modalCopy"),
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      els.themeBtn.textContent = state.theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+      localStorage.setItem("g2026_theme", state.theme);
+    }
+
+    function updateLangBtn() {
+      els.langBtn.textContent = state.promptLang === "zh" ? "🌐 Prompt：中文" : "🌐 Prompt：English";
+      localStorage.setItem("g2026_lang", state.promptLang);
+    }
+
+    function saveSets() {
+      localStorage.setItem("g2026_favs", JSON.stringify([...state.favs]));
+      localStorage.setItem("g2026_done", JSON.stringify([...state.done]));
+      updateStats();
+    }
+
+    function updateStats() {
+      const promptCount = DATA.tips.filter(t => t.prompt_zh || t.prompt_en).length;
+      els.statPrompts.textContent = `📝 含 ${promptCount} 个 Prompt/命令`;
+      els.statFav.textContent = `⭐ 已收藏 ${state.favs.size}`;
+      els.statDone.textContent = `✅ 已打卡 ${state.done.size} / ${DATA.tips.length}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function copyText(text, label = "已复制") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✅ " + label);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("✅ " + label);
+      }
+    }
+
+    function renderCategories() {
+      const counts = { all: DATA.tips.length };
+      for (const t of DATA.tips) counts[t.cat] = (counts[t.cat] || 0) + 1;
+
+      const pills = [
+        `<button class="cat-pill ${state.cat === "all" ? "active" : ""}" data-cat="all">🌟 全部 <span class="cat-count">${counts.all}</span></button>`
+      ];
+      for (const c of DATA.categories) {
+        pills.push(
+          `<button class="cat-pill ${state.cat === c.id ? "active" : ""}" data-cat="${c.id}">${c.icon} ${c.zh} <span class="cat-count">${counts[c.id] || 0}</span></button>`
+        );
+      }
+      els.catStrip.innerHTML = pills.join("");
+      els.catStrip.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.cat = btn.dataset.cat;
+          renderCategories();
+          renderTips();
+        });
+      });
+    }
+
+    function getFilteredTips() {
+      const q = state.query.trim().toLowerCase();
+      return DATA.tips.filter(t => {
+        if (state.cat !== "all" && t.cat !== state.cat) return false;
+        if (state.onlyPrompt && !(t.prompt_zh || t.prompt_en)) return false;
+        if (state.onlyFav && !state.favs.has(t.id)) return false;
+        if (!q) return true;
+        const cat = CAT_MAP[t.cat];
+        const hay = [
+          `#${t.id}`, String(t.id), t.product, t.title_zh, t.title_en,
+          t.desc_zh, t.prompt_zh, t.prompt_en, cat.zh, cat.en
+        ].join(" ").toLowerCase();
+        return q.split(/\s+/).every(tok => hay.includes(tok));
+      });
+    }
+
+    function hasPlaceholders(str) {
+      return /\[[^\]]+\]/.test(str);
+    }
+
+    function renderTips() {
+      const list = getFilteredTips();
+      els.resultCount.textContent = `当前显示 ${list.length} / ${DATA.tips.length} 条技巧`;
+      els.emptyState.style.display = list.length ? "none" : "block";
+      els.tipsGrid.innerHTML = list.map(t => {
+        const c = CAT_MAP[t.cat];
+        const isFav = state.favs.has(t.id);
+        const isDone = state.done.has(t.id);
+        const promptText = state.promptLang === "zh" ? (t.prompt_zh || t.prompt_en) : (t.prompt_en || t.prompt_zh);
+        const altPrompt = state.promptLang === "zh" ? t.prompt_en : t.prompt_zh;
+        const canFill = promptText && hasPlaceholders(promptText);
+
+        let promptHtml = "";
+        if (promptText) {
+          const tag = t.official_prompt ? "官方 Prompt 模板" : "快捷命令 / 模板";
+          promptHtml = `
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span>📝 ${tag}</span>
+                <span>${state.promptLang === "zh" ? "中文" : "EN"}</span>
+              </div>
+              <pre class="prompt-text">${escapeHtml(promptText)}</pre>
+              <div class="prompt-actions">
+                <button class="btn-sm primary" data-copy-id="${t.id}" data-lang="${state.promptLang}">📋 复制</button>
+                ${altPrompt && altPrompt !== promptText ? `<button class="btn-sm" data-copy-id="${t.id}" data-lang="${state.promptLang === "zh" ? "en" : "zh"}">复制${state.promptLang === "zh" ? "英文" : "中文"}版</button>` : ""}
+                ${canFill ? `<button class="btn-sm" data-fill-id="${t.id}">✏️ 填空定制</button>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        const linksHtml = (t.links || []).map(l =>
+          `<a class="link-pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">↗ ${escapeHtml(l.label)}</a>`
+        ).join("");
+
+        return `
+          <article class="card ${isDone ? "learned" : ""}">
+            <div class="card-head">
+              <div class="card-badges">
+                <span class="num-badge" style="background:${c.color}">#${t.id}</span>
+                <span class="prod-badge">${c.icon} ${escapeHtml(t.product)}</span>
+              </div>
+              <div class="card-ops">
+                <button class="mini-icon-btn ${isFav ? "fav-on" : ""}" data-fav-id="${t.id}" title="收藏">${isFav ? "★" : "☆"}</button>
+                <button class="mini-icon-btn ${isDone ? "done-on" : ""}" data-done-id="${t.id}" title="标记已学">✓</button>
+              </div>
+            </div>
+            <h2 class="card-title-zh">${escapeHtml(t.title_zh)}</h2>
+            <p class="card-title-en">${escapeHtml(t.title_en)}</p>
+            <p class="card-desc">${escapeHtml(t.desc_zh)}</p>
+            ${promptHtml}
+            <div class="card-links">${linksHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+      els.tipsGrid.querySelectorAll("[data-fav-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.favId);
+          if (state.favs.has(id)) { state.favs.delete(id); showToast("已取消收藏"); }
+          else { state.favs.add(id); showToast("⭐ 已加入收藏"); }
+          saveSets();
+          renderTips();
+        });
+      });
+      els.tipsGrid.querySelectorAll("[data-done-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.doneId);
+          if (state.done.has(id)) { state.done.delete(id); showToast("已取消打卡"); }
+          else { state.done.add(id); showToast("✅ 已标记为学完"); }
+          saveSets();
+          renderTips();
+        });
+      });
+      els.tipsGrid.querySelectorAll("[data-copy-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tip = DATA.tips.find(x => x.id === Number(btn.dataset.copyId));
+          const txt = btn.dataset.lang === "zh" ? (tip.prompt_zh || tip.prompt_en) : (tip.prompt_en || tip.prompt_zh);
+          copyText(txt, "Prompt 已复制到剪贴板");
+        });
+      });
+      els.tipsGrid.querySelectorAll("[data-fill-id]").forEach(btn => {
+        btn.addEventListener("click", () => openFillerModal(Number(btn.dataset.fillId)));
+      });
+    }
+
+    // Prompt Filler Modal
+    let modalTip = null;
+    let modalLang = "zh";
+    let modalVars = [];
+
+    function openFillerModal(tipId) {
+      modalTip = DATA.tips.find(x => x.id === tipId);
+      modalLang = state.promptLang;
+      renderFillerModal();
+      els.fillerModal.classList.add("open");
+    }
+
+    function getModalTemplate() {
+      if (!modalTip) return "";
+      return modalLang === "zh" ? (modalTip.prompt_zh || modalTip.prompt_en) : (modalTip.prompt_en || modalTip.prompt_zh);
+    }
+
+    function renderFillerModal() {
+      const tpl = getModalTemplate();
+      els.modalTitle.textContent = `#${modalTip.id} ${modalTip.title_zh}`;
+      const matches = [...tpl.matchAll(/\[([^\]]+)\]/g)];
+      const uniqueKeys = [...new Set(matches.map(m => m[1]))];
+      modalVars = uniqueKeys;
+
+      els.modalFields.innerHTML = uniqueKeys.map((k, idx) => `
+        <div class="field-group">
+          <label for="var_${idx}">${escapeHtml(k)}</label>
+          <input id="var_${idx}" data-var-key="${escapeHtml(k)}" placeholder="输入 ${escapeHtml(k)}..." />
+        </div>
+      `).join("");
+
+      const updatePreview = () => {
+        let out = tpl;
+        els.modalFields.querySelectorAll("input").forEach(inp => {
+          const val = inp.value.trim();
+          if (val) {
+            out = out.split("[" + inp.dataset.varKey + "]").join(val);
+          }
+        });
+        els.modalPreview.textContent = out;
+      };
+      els.modalFields.querySelectorAll("input").forEach(inp => inp.addEventListener("input", updatePreview));
+      updatePreview();
+    }
+
+    els.modalSwitchLang.addEventListener("click", () => {
+      modalLang = modalLang === "zh" ? "en" : "zh";
+      renderFillerModal();
+    });
+    els.modalClose.addEventListener("click", () => els.fillerModal.classList.remove("open"));
+    els.fillerModal.addEventListener("click", e => {
+      if (e.target === els.fillerModal) els.fillerModal.classList.remove("open");
+    });
+    els.modalCopy.addEventListener("click", () => {
+      copyText(els.modalPreview.textContent, "成品 Prompt 已复制");
+      els.fillerModal.classList.remove("open");
+    });
+
+    // Controls
+    els.searchInput.addEventListener("input", () => {
+      state.query = els.searchInput.value;
+      els.clearSearch.style.display = state.query ? "block" : "none";
+      renderTips();
+    });
+    els.clearSearch.addEventListener("click", () => {
+      state.query = "";
+      els.searchInput.value = "";
+      els.clearSearch.style.display = "none";
+      renderTips();
+    });
+    els.onlyPromptBtn.addEventListener("click", () => {
+      state.onlyPrompt = !state.onlyPrompt;
+      els.onlyPromptBtn.classList.toggle("active", state.onlyPrompt);
+      renderTips();
+    });
+    els.onlyFavBtn.addEventListener("click", () => {
+      state.onlyFav = !state.onlyFav;
+      els.onlyFavBtn.classList.toggle("active", state.onlyFav);
+      renderTips();
+    });
+    els.resetBtn.addEventListener("click", () => {
+      state.query = "";
+      state.cat = "all";
+      state.onlyPrompt = false;
+      state.onlyFav = false;
+      els.searchInput.value = "";
+      els.clearSearch.style.display = "none";
+      els.onlyPromptBtn.classList.remove("active");
+      els.onlyFavBtn.classList.remove("active");
+      renderCategories();
+      renderTips();
+    });
+    els.themeBtn.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
+    els.langBtn.addEventListener("click", () => {
+      state.promptLang = state.promptLang === "zh" ? "en" : "zh";
+      updateLangBtn();
+      renderTips();
+    });
+
+    applyTheme();
+    updateLangBtn();
+    updateStats();
+    renderCategories();
+    renderTips();
+  </script>
+</body>
+</html>
